@@ -604,14 +604,8 @@ dsError_t dsGetTVHDRCapabilities(intptr_t handle, int *capabilities);
  * @brief Gets the supported resolutions of TV.
  *
  * This function is used to get TV supported resolutions of TV/display device.
- * For sink devices, this function always returns dsERR_NONE with status set to dsHDCP_STATUS_AUTHENTICATED.
- *
- * For source devices:
- * - If the specified video port does not support HDCP, this function returns dsERR_OPERATION_NOT_SUPPORTED.
- * - If the video port supports HDCP but the HDMI output is not connected to a sink, this function returns
- *   dsERR_NONE with status set to dsHDCP_STATUS_UNPOWERED.
- * - If the video port supports HDCP and the HDMI output is connected to a sink, this function returns
- *   dsERR_NONE with status set to the current HDCP authentication state of the connected link.
+ * For source devices, this function reports the connected TV's supported resolutions as a
+ * bitwise OR of dsTVResolution_t values.
  * This value is updated upon HDMI hot-plug events when the EDID is re-read.
  * The API returns a default value of 0 when the HDMI output is not connected to a TV.
  *
