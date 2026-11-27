@@ -607,7 +607,8 @@ dsError_t dsGetTVHDRCapabilities(intptr_t handle, int *capabilities);
  * For source devices, this function reports the connected TV's supported resolutions as a
  * bitwise OR of dsTVResolution_t values.
  * This value is updated upon HDMI hot-plug events when the EDID is re-read.
- * The API returns a default value of 0 when the HDMI output is not connected to a TV.
+ * The API returns a default value of dsERR_NONE when the HDMI output is not connected to a TV.
+ * For sink devices, this function always returns dsERR_NONE with status set to dsHDCP_STATUS_AUTHENTICATED
  *
  * @param[in] handle            - Handle of the video port(TV) returned from dsGetVideoPort()
  * @param [out] resolutions     - OR-ed value supported resolutions.  Please refer ::dsTVResolution_t
