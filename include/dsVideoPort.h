@@ -514,6 +514,10 @@ dsError_t dsGetHDCPStatus (intptr_t handle, dsHdcpStatus_t *status);
 
 /**
  * @brief Gets the HDCP protocol version of the device.
+ * If HDMI is not connected, the reported HDCP protocol version is platform
+ * dependent. This API returns the HDCP protocol version supported by the
+ * device/platform, and no default protocol version for a disconnected HDMI
+ * sink is guaranteed by this API.
  *
  * @param[in] handle                - Handle of the video port returned from dsGetVideoPort()
  * @param [out] protocolVersion     - HDCP protocol version.  Please refer ::dsHdcpProtocolVersion_t
