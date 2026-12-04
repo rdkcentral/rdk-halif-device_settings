@@ -396,6 +396,9 @@ dsError_t  dsEnableVideoPort(intptr_t handle, bool enabled);
  *
  * For sink devices, this function returns dsERR_OPERATION_NOT_SUPPORTED always.
  * For source devices, this function sets the resolution of the specified video port.
+ * If HDMI is not connected, the requested resolution may not be applied
+ * immediately. The behavior is platform dependent and no default resolution
+ * is guaranteed by this API.
  *
  * @param[in] handle        - Handle of the video port returned from dsGetVideoPort()
  * @param[in] resolution    - Video resolution. Please refer ::dsVideoPortResolution_t
