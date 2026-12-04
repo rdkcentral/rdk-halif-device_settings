@@ -608,7 +608,7 @@ dsError_t dsGetTVHDRCapabilities(intptr_t handle, int *capabilities);
  * bitwise OR of dsTVResolution_t values.
  * This value is updated upon HDMI hot-plug events when the EDID is re-read.
  * When the HDMI output is not connected to a TV, this function returns dsERR_NONE and sets *resolutions to 0.
- * For sink devices, this function always returns dsERR_NONE with status set to dsHDCP_STATUS_AUTHENTICATED
+ * For sink devices, this function always returns dsERR_NONE and this function returns the resolutions supported by the display panel.
  *
  * @param[in] handle            - Handle of the video port(TV) returned from dsGetVideoPort()
  * @param [out] resolutions     - OR-ed value supported resolutions.  Please refer ::dsTVResolution_t
