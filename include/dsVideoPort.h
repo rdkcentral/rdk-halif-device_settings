@@ -991,6 +991,9 @@ dsError_t dsSetForceHDRMode(intptr_t handle, dsHDRStandard_t mode);
  *
  * For sink devices, this function returns dsERR_OPERATION_NOT_SUPPORTED always.
  * For source devices, this function is used to get the color depth capabilities of the specified video port.
+ * If HDMI is not connected, the reported color depth capabilities are platform
+ * dependent. This API returns the color depth capabilities available on the
+ * device/platform.
  *
  * @param[in] handle                    - Handle of the video port returned from dsGetVideoPort()
  * @param [out] colorDepthCapability    - OR-ed value of supported color depth standards.  Please refer ::dsDisplayColorDepth_t
