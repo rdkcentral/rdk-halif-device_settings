@@ -413,7 +413,7 @@ dsError_t  dsEnableVideoPort(intptr_t handle, bool enabled);
  * 
  * @warning  This API is Not thread safe.
  * 
- * @see dsGetResolution()
+ * @see dsSetResolution()
  */
 dsError_t  dsSetResolution(intptr_t handle, dsVideoPortResolution_t *resolution);
 
@@ -421,8 +421,8 @@ dsError_t  dsSetResolution(intptr_t handle, dsVideoPortResolution_t *resolution)
  * @brief Gets the display resolution of specified video port.
  *
  * This function gets the current display resolution of the specified video port.
- * If HDMI is not connected, the reported resolution cannot be determined
- * from a connected display device.
+ * If HDMI is not connected, no resolution is available from a connected HDMI
+ * sink, and the reported resolution does not represent a connected sink device.
  *
  * @param[in] handle        - Handle of the video port returned from dsGetVideoPort()
  * @param [out] resolution  - Current resolution of the video port.  Please refer ::dsVideoPortResolution_t
@@ -516,8 +516,9 @@ dsError_t dsGetHDCPStatus (intptr_t handle, dsHdcpStatus_t *status);
 /**
  * @brief Gets the HDCP protocol version of the device.
  *
- * If HDMI is not connected, the HDCP protocol version cannot be determined
- * from a connected display device.
+ * If HDMI is not connected, the reported HDCP protocol version does not
+ * represent a connected HDMI sink. No HDCP protocol version for a
+ * disconnected HDMI sink is returned by this API.
  *
  * @param[in] handle                - Handle of the video port returned from dsGetVideoPort()
  * @param [out] protocolVersion     - HDCP protocol version.  Please refer ::dsHdcpProtocolVersion_t
@@ -541,8 +542,8 @@ dsError_t dsGetHDCPProtocol (intptr_t handle, dsHdcpProtocolVersion_t *protocolV
  * @brief Gets the HDCP protocol version of the connected sink device.
  * 
  * This function is only for source devices.
- * For source devices If HDMI is not connected, the reported HDCP protocol version does not
- * represent a connected display device.
+ * For source devices, If HDMI is not connected, no HDCP protocol version is available from a
+ * connected HDMI sink.
  * For sink devices, a platform-defined value (dsHDCP_VERSION_2X) and does not check HDMI connection status.
  *
  * @param[in] handle                - Handle of the video port returned from dsGetVideoPort()
@@ -989,8 +990,9 @@ dsError_t dsSetForceHDRMode(intptr_t handle, dsHDRStandard_t mode);
  *
  * For sink devices, this function returns dsERR_OPERATION_NOT_SUPPORTED always.
  * For source devices, this function is used to get the color depth capabilities of the specified video port.
- * If HDMI is not connected, the reported color depth capabilities do not
- * represent a connected display device.
+ * If HDMI is not connected, no color depth capabilities are available from a
+ * connected HDMI sink, and the reported capabilities do not represent a
+ * connected sink device.
  *
  * @param[in] handle                    - Handle of the video port returned from dsGetVideoPort()
  * @param [out] colorDepthCapability    - OR-ed value of supported color depth standards.  Please refer ::dsDisplayColorDepth_t
@@ -1014,8 +1016,9 @@ dsError_t dsColorDepthCapabilities(intptr_t handle, unsigned int *colorDepthCapa
  * For sink devices, this function returns dsERR_OPERATION_NOT_SUPPORTED always.
  * For source devices, this function is used to get the preferred color depth of the specified video port.
  * Typically for UHD resolution, the color depth is 10/12-bit, while for non-UHD resolutions, it is 8-bit.
- * If HDMI is not connected, the reported preferred color depth does not
- * represent a connected display device.
+ * If HDMI is not connected, no preferred color depth is available from a
+ * connected HDMI sink, and the reported preferred color depth does not
+ * represent a connected sink device.
  *
  * @param[in] handle        - Handle of the video port returned from dsGetVideoPort()
  * @param [out] colorDepth  - color depth value.  Please refer ::dsDisplayColorDepth_t
