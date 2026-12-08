@@ -703,7 +703,7 @@ typedef struct _dsVideoPortPortConfig_t {
  * @note dsHDCP_STATUS_UNPOWERED is reported for two distinct conditions, depending on the API:
  * - dsGetHDCPStatus() (see @link dsVideoPort.h @endlink) reports this status when the HDMI output supports
  *   HDCP but is not connected to a sink.
- * - The HDCP status callback (::dsHDCPStatusCallback_t, see @link dsVideoPort.h @endlink) reports this statu
+ * - The HDCP status callback (::dsHDCPStatusCallback_t, see @link dsVideoPort.h @endlink) reports this status
  *   when the connected sink device does not support HDCP.
  *
  * @see dsHdcpStatus_isValid
