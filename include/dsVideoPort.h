@@ -516,9 +516,8 @@ dsError_t dsGetHDCPStatus (intptr_t handle, dsHdcpStatus_t *status);
 /**
  * @brief Gets the HDCP protocol version of the device.
  *
- * If HDMI is not connected, the reported HDCP protocol version does not
- * represent a connected HDMI sink. No HDCP protocol version for a
- * disconnected HDMI sink is returned by this API.
+ * If HDMI is not connected, the returned HDCP protocol version represents
+ * the device capability and not a connected display capability.
  *
  * @param[in] handle                - Handle of the video port returned from dsGetVideoPort()
  * @param [out] protocolVersion     - HDCP protocol version.  Please refer ::dsHdcpProtocolVersion_t
@@ -542,8 +541,8 @@ dsError_t dsGetHDCPProtocol (intptr_t handle, dsHdcpProtocolVersion_t *protocolV
  * @brief Gets the HDCP protocol version of the connected sink device.
  * 
  * This function is only for source devices.
- * For source devices, If HDMI is not connected, no HDCP protocol version is available from a
- * connected HDMI sink.
+ * For source devices, If HDMI is not connected, the HDCP protocol version of a connected
+ * display cannot be determined. In this case, the returned value represents the HDCP capability available on the device.
  * For sink devices, this function returns dsERR_OPERATION_NOT_SUPPORTED.
  *
  * @param[in] handle                - Handle of the video port returned from dsGetVideoPort()
@@ -566,6 +565,10 @@ dsError_t dsGetHDCPReceiverProtocol (intptr_t handle, dsHdcpProtocolVersion_t *p
 
 /**
  * @brief Gets the current negotiated HDCP protocol version.
+ *
+ * If HDMI is not connected, the HDCP protocol version of a connected
+ * display is unavailable. In this case, this API returns the HDCP
+ * protocol version currently available on the device.
  *
  * @param[in] handle                - Handle of the video port returned from dsGetVideoPort()
  * @param [out] protocolVersion     - HDCP protocol version.  Please refer ::dsHdcpProtocolVersion_t
