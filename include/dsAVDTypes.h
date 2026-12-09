@@ -699,10 +699,17 @@ typedef struct _dsVideoPortPortConfig_t {
 
 /** 
  * @brief This enumeration defines all HDCP Authentication Status 
+ *
+ * @note dsHDCP_STATUS_UNPOWERED is reported for two distinct conditions, depending on the API:
+ * - dsGetHDCPStatus() (see @link dsVideoPort.h @endlink) reports this status when the HDMI output supports
+ *   HDCP but is not connected to a sink.
+ * - The HDCP status callback (::dsHDCPStatusCallback_t, see @link dsVideoPort.h @endlink) reports this status
+ *   when the connected sink device does not support HDCP.
+ *
  * @see dsHdcpStatus_isValid
 */
 typedef enum _dsHdcpStatus_t {
-    dsHDCP_STATUS_UNPOWERED = 0,            ///< Connected Sink Device does not support HDCP
+    dsHDCP_STATUS_UNPOWERED = 0,            ///< HDMI output not connected to a sink, or connected sink does not support HDCP. @see dsHdcpStatus_t
     dsHDCP_STATUS_UNAUTHENTICATED,          ///< HDCP Authentication Process is not initiated
     dsHDCP_STATUS_AUTHENTICATED,            ///< HDCP Authentication Process is initiated and Passed
     dsHDCP_STATUS_AUTHENTICATIONFAILURE,    ///< HDCP Authentication Failure or Link Integroty Failure

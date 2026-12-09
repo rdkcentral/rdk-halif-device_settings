@@ -153,15 +153,17 @@ The `caller` is expected to have complete control over the life cycle of the `HA
 
 1. Initialize the `HAL` `dsVideoPortInit()` before making any other `APIs` calls.  If `dsVideoPortInit()` call fails, the `HAL` must return the respective error code, so that the `caller` can retry the operation.
 
-2. The `caller` can call `dsEnableDTCP()`, `dsEnableHDCP()`, `dsEnableVideoPort()`, `dsSetResolution()`, `dsSetActiveSource()`, `dsSetForceDisable4KSupport()`, `dsSetHdmiPreference()`, `dsSetBackgroundColor()`, `dsSetForceHDRMode()` and `dsSetPreferredColorDepth()` to set the needed information.
+2. The `caller` must also initialize the `DS Display HAL` using `dsDisplayInit()` before calling `dsIsDisplayConnected()`. If `dsDisplayInit()` has not been called, `dsIsDisplayConnected()` returns `dsERR_NOT_INITIALIZED`.
 
-3. The `caller` can call `dsGetVideoPort()`, `dsGetSurroundMode()`, `dsGetResolution()`, `dsIsVideoPortEnabled()`, `dsIsDisplayConnected()`,  `dsIsDisplaySurround()`, `dsGetSurroundMode()`, `dsIsVideoPortActive()`, `dsIsDTCPEnabled()` , `dsIsHDCPEnabled()`, `dsGetResolution()`, `dsGetHDCPStatus()`, `dsGetHDCPProtocol()`, `dsGetHDCPReceiverProtocol()`, `dsGetHDCPCurrentProtocol()`, `dsGetTVHDRCapabilities()`, `dsGetForceDisable4KSupport()`, `dsGetVideoEOTF()`, `dsGetMatrixCoefficients()`, `dsGetColorDepth()` to query the needed information.
+3. The `caller` can call `dsEnableDTCP()`, `dsEnableHDCP()`, `dsEnableVideoPort()`, `dsSetResolution()`, `dsSetActiveSource()`, `dsSetForceDisable4KSupport()`, `dsSetHdmiPreference()`, `dsSetBackgroundColor()`, `dsSetForceHDRMode()` and `dsSetPreferredColorDepth()` to set the needed information.
 
-4. Callbacks can be set with:
+4. The `caller` can call `dsGetVideoPort()`, `dsGetSurroundMode()`, `dsGetResolution()`, `dsIsVideoPortEnabled()`, `dsIsDisplayConnected()`,  `dsIsDisplaySurround()`, `dsGetSurroundMode()`, `dsIsVideoPortActive()`, `dsIsDTCPEnabled()` , `dsIsHDCPEnabled()`, `dsGetResolution()`, `dsGetHDCPStatus()`, `dsGetHDCPProtocol()`, `dsGetHDCPReceiverProtocol()`, `dsGetHDCPCurrentProtocol()`, `dsGetTVHDRCapabilities()`, `dsGetForceDisable4KSupport()`, `dsGetVideoEOTF()`, `dsGetMatrixCoefficients()`, `dsGetColorDepth()` to query the needed information.
+
+5. Callbacks can be set with:
     - `dsRegisterHdcpStatusCallback()` is triggered when there is a change in HDCP status of the video port
     - `dsVideoFormatUpdateCB()` is triggered when there is a change in video format of the content
 
-5. De-initialize the `HAL` using `dsVideoPortTerm()`.
+6. De-initialize the `HAL` using `dsVideoPortTerm()`. The `caller` must also de-initialize the `DS Display HAL` using `dsDisplayTerm()` once it is no longer required.
 
 ### Diagrams
 
@@ -172,12 +174,18 @@ The `caller` is expected to have complete control over the life cycle of the `HA
    sequenceDiagram
     participant Caller as Caller
     participant HAL as DS Video Port HAL
+    participant DisplayHAL as DS Display HAL
     participant Driver as SoC
     Caller->>HAL:dsVideoPortInit()
     Note over HAL: SOC initializes the underlying Video Port sub-system
     HAL->>Driver:Initializes the Video Port sub-system
     Driver-->>HAL:return
     HAL-->>Caller:return
+    Caller->>DisplayHAL:dsDisplayInit()
+    Note over DisplayHAL: SoC initializes the underlying Display sub-system
+    DisplayHAL->>Driver:Initializes the Display sub-system
+    Driver-->>DisplayHAL:return
+    DisplayHAL-->>Caller:return
     Caller->>HAL:dsGetVideoPort()
     Note over HAL: Gets the handle for video port
     HAL->>Driver:Getting the handle of video port
@@ -260,4 +268,9 @@ The `caller` is expected to have complete control over the life cycle of the `HA
     HAL->>Driver:Terminates the underlying Video Port sub-system
     Driver-->>HAL:return
     HAL-->>Caller:return
+    Caller ->>DisplayHAL:dsDisplayTerm()
+    Note over DisplayHAL: Terminates the underlying Display sub-system
+    DisplayHAL->>Driver:Terminates the underlying Display sub-system
+    Driver-->>DisplayHAL:return
+    DisplayHAL-->>Caller:return
 ```
