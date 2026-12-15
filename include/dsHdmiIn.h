@@ -797,6 +797,59 @@ dsError_t dsSetEdid2AllmSupport (dsHdmiInPort_t iHdmiPort, bool allmSupport);
 */
 dsError_t dsGetHdmiVersion(dsHdmiInPort_t iHdmiPort, dsHdmiMaxCapabilityVersion_t *maxCompatibilityVersion);
 
+ /**
+ * @brief Gets the VRR capabilities for all HDMI input ports.
+ *
+ * This function determines which VRR types each HDMI input port is capable of
+ * supporting when operating in HDMI v2.1 mode.
+ *
+ * VRR capabilities include HDMI VRR, AMD FreeSync, AMD FreeSync Premium,
+ * and AMD FreeSync Premium Pro. Please refer ::dsVRRCapability_t for the
+ * individual capability bits.
+ *
+ * Multiple capability values may be bitwise OR'd together for each HDMI
+ * input port. A value of dsVRR_CAP_NONE indicates that the corresponding
+ * HDMI input port does not support any VRR type.
+ *
+ * This API reports the hardware/platform capabilities of all HDMI input ports
+ * and is independent of the current VRR support setting configured through
+ * dsHdmiInGetVRRSupport() / dsHdmiInSetVRRSupport().
+ *
+ * @note The caller owns the memory referenced by @p pNumberOfInputs and
+ * @p vrrCapabilities and must ensure that it remains valid for the
+ * duration of this call. The callee only writes to these buffers and
+ * does not free or retain them.
+ *
+ * For sink devices, this function returns the VRR capabilities for all HDMI
+ * input ports available on the device.
+ * For source devices, this function returns dsERR_OPERATION_NOT_SUPPORTED.
+ *
+ * @param[out] pNumberOfInputs    - Number of HDMI input ports for which capability
+ *                                 information is returned.
+ * @param[out] vrrCapabilities   - Array of VRR capability bitmasks, one entry
+ *                                 per HDMI input port. Each entry contains the
+ *                                 VRR types supported by the corresponding HDMI
+ *                                 input port when operating in HDMI v2.1 mode.
+ *                                 Caller should allocate the array size as dsHDMI_IN_PORT_MAX.
+ *                                 Please refer ::dsVRRCapability_t, ::dsHdmiInPort_t.
+ *
+ * @return dsError_t                        - Status
+ * @retval dsERR_NONE                       - Success
+ * @retval dsERR_NOT_INITIALIZED            - Module is not initialized
+ * @retval dsERR_INVALID_PARAM              - Parameter passed to this function is invalid
+ * @retval dsERR_OPERATION_NOT_SUPPORTED    - The attempted operation is not supported;
+ *                                            e.g. source devices or devices without HDMI input ports
+ * @retval dsERR_OPERATION_FAILED           - The attempted operation has failed
+ *
+ * @pre dsHdmiInInit() must be called before calling this API
+ *
+ * @warning This API is Not thread safe
+ *
+ * @see dsHdmiInGetVRRSupport()
+ * @see dsHdmiInSetVRRSupport()
+ */
+dsError_t dsHdmiInGetVRRSupportCaps(uint8_t *pNumberOfInputs,
+                                   unsigned int *vrrCapabilities);
 /**
 * @brief Gets the VRR support used for a given HDMI input port.
 * This includes support for HDMI VRR, AMD FreeSync, AMD FreeSync Premium, and AMD FreeSync Premium Pro.
