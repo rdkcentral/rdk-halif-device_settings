@@ -213,6 +213,17 @@ typedef enum dsVRRType {
 } dsVRRType_t;
 
 /**
+ *  @brief Enum for VRR capabilities per HDMI port
+ */
+typedef enum dsVRRCapability {
+    dsVRR_CAP_NONE                      = 0,        /*!< No VRR capability */
+    dsVRR_CAP_HDMI_VRR                  = (1 << 0), /*!< HDMI 2.1 Variable Refresh Rate */
+    dsVRR_CAP_AMD_FREESYNC              = (1 << 1), /*!< AMD FreeSync */
+    dsVRR_CAP_AMD_FREESYNC_PREMIUM      = (1 << 2), /*!< AMD FreeSync Premium */
+    dsVRR_CAP_AMD_FREESYNC_PREMIUM_PRO  = (1 << 3)  /*!< AMD FreeSync Premium Pro */
+} dsVRRCapability_t;
+
+/**
  *  @brief Structure for VRR status 
  */
 typedef struct _dsHdmiInVrrStatus_t
